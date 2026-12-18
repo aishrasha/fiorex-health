@@ -1,0 +1,1067 @@
+<style>
+    :root {
+        --primary-teal: #0bd3e7;
+        --primary-cyan: #08aaba;
+        --bg-main: linear-gradient(to right, #08aaba, #0bd3e7);
+        --primary-blue: #0ea5e9;
+        --dark-teal: #115e59;
+        --light-teal: #5eead4;
+        --white: #ffffff;
+        --off-white: #f8fafc;
+        --text-dark: #0f172a;
+        --text-gray: #475569;
+        --shadow-color: rgba(6, 182, 212, 0.15);
+    }
+
+    body {
+        font-family: "DM Sans", sans-serif;
+        background: linear-gradient(
+            135deg,
+            #f0fdfa 0%,
+            #ecfeff 50%,
+            #f0f9ff 100%
+        );
+        min-height: 100vh;
+    }
+
+    .hero-container {
+        width: 100%;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.85) 100%
+        );
+        border-radius: 32px;
+        padding: 30px;
+        box-shadow:
+            0 20px 60px var(--shadow-color),
+            0 0 0 1px rgba(6, 182, 212, 0.1);
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 0.8s ease-out;
+        margin: auto;
+    }
+
+    .hero-container::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+            circle,
+            rgba(6, 182, 212, 0.08) 0%,
+            transparent 70%
+        );
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 1600px;
+        gap: 80px;
+
+        position: relative;
+        z-index: 1;
+        padding: 30px 100px;
+        border-radius: 50px;
+        height: 380px;
+        margin: auto;
+        background: linear-gradient(90deg, #08b2c4 0%, #0492a8 100%);
+    }
+
+    .left-content {
+        animation: slideInLeft 1s ease-out 0.2s backwards;
+    }
+
+    .headline {
+        font-family: "Sora", sans-serif;
+        font-size: 50px;
+        font-weight: 800;
+        line-height: 1;
+        color: #fff;
+        margin-bottom: 28px;
+        letter-spacing: -0.02em;
+        width: 80%;
+    }
+
+    @keyframes gradientShift {
+        0%,
+        100% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+
+    .description {
+        font-size: 1.2rem;
+        line-height: 1.2;
+        color: #fff;
+        /* margin-bottom: 40px; */
+        font-weight: 400;
+        animation: fadeIn 1s ease-out 0.4s backwards;
+    }
+
+    .cta-button {
+        display: inline-block;
+        padding: 10px 18px;
+        background: #fff;
+        color: #06a8b8;
+        font-family: "Sora", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 50px;
+        box-shadow:
+            0 10px 30px rgba(6, 182, 212, 0.3),
+            0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 1s ease-out 0.6s backwards;
+    }
+
+    .cta-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent
+        );
+        transition: left 0.5s ease;
+    }
+
+    .cta-button:hover::before {
+        left: 100%;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            0 15px 40px rgba(6, 182, 212, 0.4),
+            0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+    }
+
+    .cta-button:active {
+        transform: translateY(0);
+    }
+
+    .right-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: slideInRight 1s ease-out 0.3s backwards;
+    }
+
+    .doctor-image-wrapper {
+        position: absolute;
+        width: 100%;
+        max-width: 480px;
+        aspect-ratio: 3/4;
+        border-radius: 24px;
+        overflow: hidden;
+        bottom: -205px;
+        z-index: 10;
+    }
+
+    .doctor-image {
+        width: 100%;
+
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .floating-card {
+        position: absolute;
+        background: white;
+        border-radius: 8px;
+        padding: 6px 10px;
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.12),
+            0 0 0 1px rgba(6, 182, 212, 0.1);
+        animation: float 3s ease-in-out infinite;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        display: flex;
+        gap: 10px;
+        width: 10%;
+    }
+
+    .card-1 {
+        top: 25%;
+        left: 63%;
+        animation-delay: 0s;
+    }
+
+    .card-2 {
+        top: 40%;
+        right: 25%;
+        animation-delay: 1s;
+    }
+
+    .card-3 {
+        bottom: 33%;
+        left: 66%;
+        animation-delay: 2s;
+        z-index: 11;
+    }
+
+    .card-icon {
+        width: 50px;
+        height: 25px;
+        border-radius: 50%; /* best practice for circles */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #000; /* or whatever color you want */
+        color: #fff; /* if there's text/icon inside */
+    }
+
+    .card-text {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 4px;
+        display: flex;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .card-subtext {
+        font-size: 0.75rem;
+        color: var(--text-gray);
+        height: 7px;
+        width: 100%;
+        background: #d9d9d9;
+    }
+    .card-insider {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+    }
+
+    .insider-1 {
+        height: 7px;
+        width: 60%;
+        background: #d9d9d9;
+    }
+    .insider-2 {
+        height: 7px;
+        width: 40%;
+        background: #d9d9d9;
+    }
+
+    .icon-teal {
+        background: #239cab;
+    }
+
+    .icon-cyan {
+        background: linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%);
+    }
+
+    .icon-blue {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1450px) {
+        .hero-container {
+            padding: 60px 40px;
+        }
+
+        .headline {
+            font-size: 2.5rem;
+            width: 70%;
+        }
+
+        .hero-content {
+            gap: 60px;
+            height: 24rem;
+        }
+        .doctor-image-wrapper {
+            bottom: -179px;
+        }
+        .floating-card {
+            width: 15%;
+        }
+        .card-1 {
+            top: 21%;
+            left: 59%;
+            animation-delay: 0s;
+        }
+        .card-2 {
+            top: 35%;
+            right: 24%;
+            animation-delay: 1s;
+        }
+        .card-3 {
+            bottom: 38%;
+            left: 63%;
+            animation-delay: 2s;
+            z-index: 11;
+        }
+    }
+
+    @media (max-width: 1100px) {
+        .headline {
+            width: 100%;
+        }
+        .description {
+            width: 90%;
+        }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+        .hero-container {
+            padding: 60px 40px;
+        }
+        
+        .hero-content {
+            padding: 30px 40px;
+        }
+        .doctor-image-wrapper {
+            bottom: -148px;
+            max-width: 435px;
+        }
+
+        .left-content {
+            margin: auto;
+        }
+
+        .headline {
+            font-size: 2rem;
+        }
+
+        .hero-content {
+            gap: 60px;
+            height: 24rem;
+        }
+        .description {
+            font-size: 1rem;
+        }
+        .cta-button {
+            font-size: 1rem;
+            padding: 10px;
+        }
+        .floating-card {
+            width: 20%;
+        }
+        .card-1 {
+            top: 21%;
+            left: 55%;
+            animation-delay: 0s;
+        }
+        .card-2 {
+            top: 35%;
+            right: 21%;
+            animation-delay: 1s;
+        }
+        .card-3 {
+            bottom: 38%;
+            left: 63%;
+            animation-delay: 2s;
+            z-index: 11;
+        }
+    }
+
+    @media (max-width: 768px) {
+        /* ===== LAYOUT ===== */
+        .hero-container {
+            padding: 24px;
+            border-radius: 20px;
+        }
+        .row {
+            flex-wrap: wrap !important;
+        }
+        .hero-content {
+            grid-template-columns: 1fr;
+            padding: 32px 24px;
+            gap: 32px;
+            height: 60%;
+            text-align: center;
+            position: relative;
+        }
+        .right-content {
+            position: relative;
+        }
+
+        .left-content {
+            margin: 0;
+        }
+
+        /* ===== TEXT ===== */
+        .headline {
+            font-size: 2rem;
+            width: 100%;
+            line-height: 1.2;
+        }
+
+        .description {
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        /* ===== BUTTON ===== */
+        .cta-button {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 1rem;
+        }
+
+        /* ===== IMAGE ===== */
+
+        .doctor-image-wrapper {
+            position: relative;
+
+            max-width: 90%;
+            margin: auto;
+            bottom: 2%;
+            padding: 10px 30px;
+        }
+
+        /* ===== FLOATING CARDS ===== */
+        .floating-card {
+            width: 34%;
+            padding: 3px 5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .card-1 {
+            top: 24%;
+            left: 36%;
+        }
+
+        .card-2 {
+            top: 33%;
+            left: 40%;
+        }
+
+        .card-3 {
+            bottom: 51%;
+            left: 42%;
+        }
+
+        /* ===== ICONS ===== */
+        .card-icon {
+            width: 36px;
+            height: 26px;
+        }
+
+        .card-text {
+            font-size: 0.85rem;
+        }
+
+        .card-subtext {
+            height: 6px;
+        }
+
+        .doctor-section{
+           justify-content: center !important;
+           padding-bottom: 70px;
+        }
+        .content-section{
+            padding-top:80px;
+       align-items: center !important;
+        justify-content: center !important;
+
+        }
+    }
+
+    @media (max-width: 699px) {
+        .hero-content {
+            height: 52%;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .hero-content {
+            height: 45%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-container {
+            padding: 30px 20px;
+            border-radius: 20px;
+        }
+        .hero-content {
+            height: 100%;
+        }
+        .brasil-marketing-feature-text p{
+            font-size:1rem;
+        }
+        .brasil-marketing-feature-card{
+            width:90%;
+            flex-direction: column;
+            gap:0px !important;
+        }
+
+        .headline {
+            font-size: 1.5rem;
+            margin: auto;
+            width: 70%;
+        }
+
+        .description {
+            font-size: 1rem;
+            width: 80%;
+            margin: auto;
+        }
+
+        .cta-button {
+            font-size: 1rem;
+            padding: 5px;
+            margin-top: 10px;
+        }
+        .card-insider {
+            gap: 2px;
+        }
+        .card-icon {
+            width: 28px;
+            height: 20px;
+        }
+        .doctor-section{
+                justify-content: end;
+        }
+        .teal-bg-shape{
+            width: 250px ;
+    height: 250px ;
+
+        } 
+        .mobile-ui {
+    position: absolute;
+    right: 7%;
+    top: 10%;
+    height: 91%;
+}
+.nurse-img {
+    position: absolute;
+    left: -71px;
+    width: 100%;
+    top: -20%;
+    height: 120%;
+}
+.plus-image {
+    position: absolute;
+    bottom: -81px;
+    left: -82px;
+    height: 80%;
+}
+
+    }
+
+    .main-container {
+        min-height: auto;
+        display: flex;
+
+        padding: 40px 0;
+        position: relative;
+    }
+    /* Doctor Section */
+    .doctor-section {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: end;
+    }
+
+    .doctor-image {
+        position: relative;
+        z-index: 2;
+        height: 67%;
+    }
+
+    .doctor-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Teal background shape */
+    .teal-bg-shape {
+        /* right: -100px;
+            top: 50%; */
+        border-radius: 50px;
+        width: 360px;
+        height: 380px;
+        background: #08b2c4;
+
+        z-index: 1;
+        opacity: 0.9;
+        position: relative;
+    }
+
+    .mobile-ui {
+        position: absolute;
+        right: 7%;
+        top: 10%;
+    }
+    .nurse-img {
+        position: absolute;
+        left: -96px;
+        width: 100%;
+        top: -20%;
+        height: 120%;
+    }
+    .plus-image {
+        position: absolute;
+        bottom: -143px;
+        left: -163px;
+        height: 100%;
+    }
+
+    /* Content Section */
+    .content-section {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        justify-content: start;
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .main-heading {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #000;
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    .main-heading .highlight {
+        color: #06a8b8;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        color: #666;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+        background: white;
+        border-radius: 15px;
+        padding: 10px;
+        margin-bottom: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+        max-width: 350px;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--bg-main);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .feature-icon i {
+        font-size: 22px;
+        color: white;
+    }
+
+    .feature-content h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+    }
+
+    .feature-content p {
+        font-size: 0.9rem;
+        color: #666;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+        .main-heading {
+            font-size: 2.2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .main-heading {
+            font-size: 1.8rem;
+        }
+    }
+
+    .container {
+        max-width: 1600px !important;
+        margin: auto;
+    }
+
+    .brasil-marketing-banner-container {
+            width: 100%;
+            max-width: 1600px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+                margin: auto;
+        }
+
+        .brasil-marketing-banner-content {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            min-height: 600px;
+            max-width:1400px;
+            margin:auto;
+        }
+
+        .brasil-marketing-left-section {
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+            align-items: end;
+        }
+
+        .brasil-marketing-headline {
+            font-size: 40px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            width: 78%;
+        }
+
+        .brasil-marketing-subheadline {
+            font-size: 16px;
+            color: #000;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            width: 80%;
+        }
+
+        .brasil-marketing-feature-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: end;
+        }
+
+        .brasil-marketing-feature-card {
+            background: transparent;
+            border-radius: 16px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            transition: all 0.3s ease;
+            border: 2px solid #b1e0e1;
+            width:80%;
+        }
+
+        .brasil-marketing-feature-card:hover {
+            background: #ffffff;
+            border-color: #17a2b8;
+            box-shadow: 0 4px 12px rgba(23, 162, 184, 0.12);
+            transform: translateX(4px);
+        }
+
+        .brasil-marketing-icon-wrapper {
+            width: 10%;
+            height:auto;
+          
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brasil-marketing-icon-wrapper i{
+            width: 80px;
+            height: 80px;
+           font-size: 60px;
+           color:   #17a2b8;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            padding-left: 10px;
+        }
+
+        /* .brasil-marketing-feature-text h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        } */
+
+        .brasil-marketing-feature-text p {
+           font-size: 16px;
+            font-weight: 600;
+            color:  #17a2b8;
+            line-height: 1.5;
+        }
+
+        .brasil-marketing-right-section {
+           
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            padding: 40px 0px;
+            overflow: hidden;
+        }
+
+        .brasil-marketing-map-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: start;
+        }
+
+        .brasil-marketing-map-image {
+            width: 100%;
+            height: auto;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 10px 30px rgba(23, 162, 184, 0.15));
+        }
+
+      
+
+        @media (max-width: 1024px) {
+            .brasil-marketing-banner-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .brasil-marketing-left-section {
+                padding: 40px 30px;
+            }
+
+            .brasil-marketing-headline {
+                font-size: 36px;
+            }
+
+            .brasil-marketing-right-section {
+                min-height: 500px;
+            }
+        }
+
+      @media (max-width: 768px) {
+            .brasil-marketing-banner-content {
+                grid-template-columns: 1fr;
+            }
+            .feature-card{
+                max-width:450px;
+            }
+            .brasil-marketing-right-section{
+                justify-content:center;
+            }
+            .brasil-marketing-feature-cards{
+                align-items: center;
+            }
+            .brasil-marketing-left-section{
+                align-items: center;
+            }
+            .main-heading{
+                width: 90% !important;
+                font-size: 1.5rem !important;
+            }
+                .step{
+                    padding-top:30px                }
+            }
+        @media (max-width: 640px) {
+            .brasil-marketing-headline {
+                font-size: 28px;
+            }
+
+            .brasil-marketing-feature-card {
+                padding: 20px;
+            }
+
+            .brasil-marketing-profile-avatar {
+                width: 48px;
+                height: 48px;
+                font-size: 16px;
+            }
+        }
+        
+        .process-section {
+  max-width: 1600px;
+  margin: 40px auto;
+  padding: 32px 16px 18px;
+  background:  linear-gradient(
+    180deg,
+    rgba(8, 178, 196, 1),
+    rgba(4, 146, 168, 1)
+  );
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content:center ;
+  
+}
+
+/* background curves */
+
+
+.main-heading {
+  text-align: center;
+
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 36px;
+  padding-inline: 12px;
+  color: #000;
+  width: 70%;
+  text-align: center;
+}
+.main-heading span{
+    color: #000;
+
+}
+/* ===== Timeline layout ===== */
+
+.timeline {
+  display: grid;
+  gap: 32px;
+  width:100%
+}
+
+/* desktop */
+@media (min-width: 768px) {
+  .timeline {
+    grid-template-columns: repeat(3, 1fr);
+    position: relative;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 0%;
+    right: 0%;
+    height: 4px;
+    background: #025761;
+  }
+}
+
+.step {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* numbered circle */
+.circle {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #025761;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* pill label */
+.pill {
+  display: inline-block;
+  margin: 12px 0 0px;
+  padding: 6px 10px;
+  background: #fff;
+  color: #0b6f73;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ===== Phone frame ===== */
+
+.phone {
+        width: min(100%, 320px);
+
+  margin: 0 auto;
+  /* aspect-ratio: 9 / 19;
+  background: #f5f5f5; */
+  border-radius: 22px;
+  padding: 10px;
+  
+  overflow: visible;
+ 
+}
+
+/* screen image */
+.phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+   position: relative;
+   z-index: 1;
+ 
+}
+
+/* soft bottom fade */
+.shadow-gradient::before {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: -22px;
+  height: 70px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(8, 178, 196, 1),
+    rgba(4, 146, 168, 1)
+  );
+
+  filter: blur(25px);
+  border-radius: 999px;
+
+  z-index: 3;   /* 👈 NOT negative */
+  pointer-events: none;
+}
+
+
+</style>
